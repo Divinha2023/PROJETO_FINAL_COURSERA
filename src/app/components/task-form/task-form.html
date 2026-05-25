@@ -1,0 +1,69 @@
+<section class="form-panel" aria-labelledby="form-title">
+  <div class="form-heading">
+    <p class="eyebrow">Nova tarefa</p>
+    <h2 id="form-title">Adicionar atividade</h2>
+    <p>Cadastre uma tarefa com prioridade, categoria e prazo.</p>
+  </div>
+
+  <form [formGroup]="taskForm" (ngSubmit)="submitTask()" novalidate>
+    <label class="field">
+      <span>Titulo</span>
+      <input
+        type="text"
+        formControlName="title"
+        placeholder="Ex.: Finalizar exercicio Angular"
+        [class.invalid]="taskForm.controls.title.invalid && taskForm.controls.title.touched"
+      />
+
+      @if (taskForm.controls.title.invalid && taskForm.controls.title.touched) {
+        <small>Informe ao menos 3 caracteres.</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Descricao</span>
+      <textarea
+        rows="4"
+        formControlName="description"
+        placeholder="Detalhe o que precisa ser feito"
+        [class.invalid]="
+          taskForm.controls.description.invalid && taskForm.controls.description.touched
+        "
+      ></textarea>
+
+      @if (taskForm.controls.description.invalid && taskForm.controls.description.touched) {
+        <small>Use ate 140 caracteres.</small>
+      }
+    </label>
+
+    <div class="form-row">
+      <label class="field">
+        <span>Categoria</span>
+        <select formControlName="category">
+          @for (category of categories; track category) {
+            <option [value]="category">{{ category }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Prazo</span>
+        <input type="date" formControlName="dueDate" [min]="minDate" />
+      </label>
+    </div>
+
+    <fieldset>
+      <legend>Prioridade</legend>
+      <div class="priority-options">
+        @for (priority of priorities; track priority.value) {
+          <label [class.selected]="taskForm.controls.priority.value === priority.value">
+            <input type="radio" formControlName="priority" [value]="priority.value" />
+            <span>{{ priority.label }}</span>
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <button class="primary-button" type="submit">Adicionar tarefa</button>
+  </form>
+</section>

@@ -1,0 +1,55 @@
+<div class="list-panel">
+  @if (tasks.length === 0) {
+    <div class="empty-state">
+      <strong>Nenhuma tarefa encontrada</strong>
+      <p>Altere o filtro, pesquise outro termo ou cadastre uma nova atividade.</p>
+    </div>
+  } @else {
+    @for (task of tasks; track task.id) {
+      <article
+        class="task-card"
+        [class.completed]="task.completed"
+        [class.overdue]="isOverdue(task)"
+        [class.today]="isDueToday(task)"
+      >
+        <div class="task-top">
+          <div>
+            <p class="meta">
+              {{ task.category | titlecase }} / {{ task.priority | priorityLabel }}
+            </p>
+            <h3>{{ task.title }}</h3>
+          </div>
+
+          <span class="status" [class.done]="task.completed">
+            {{ task.completed ? 'Concluida' : 'Pendente' }}
+          </span>
+        </div>
+
+        @if (task.description) {
+          <p class="description">{{ task.description }}</p>
+        }
+
+        <footer>
+          <div class="date-line">
+            <span>Prazo: {{ toDate(task.dueDate) | date: 'dd/MM/yyyy' }}</span>
+
+            @if (isDueToday(task)) {
+              <strong>vence hoje</strong>
+            }
+
+            @if (isOverdue(task)) {
+              <strong class="danger">atrasada</strong>
+            }
+          </div>
+
+          <div class="actions">
+            <button type="button" class="complete-button" (click)="markComplete(task.id)">
+              {{ task.completed ? 'Reabrir' : 'Concluir' }}
+            </button>
+            <button type="button" class="remove-button" (click)="remove(task.id)">Remover</button>
+          </div>
+        </footer>
+      </article>
+    }
+  }
+</div>
